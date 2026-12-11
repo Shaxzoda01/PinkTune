@@ -1,0 +1,10 @@
+<resources>
+    <!-- Plain framework theme: all real styling is done in Compose -->
+    <style name="Theme.PinkTune" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pink_bg</item>
+        <item name="android:statusBarColor">@color/pink_bg</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
