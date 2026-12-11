@@ -1,26 +1,26 @@
 workflows:
-pinktune-android:
-name: PinkTune Android APK
-max_build_duration: 120
-instance_type: linux_x2
+  pinktune-android:
+    name: PinkTune Android APK
+    max_build_duration: 120
+    instance_type: linux_x2
 
-environment:
-  java: 17
+    environment:
+      java: 17
 
-scripts:
-  - name: Set Android SDK location
-    script: |
-      echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
 
-  - name: Make Gradle executable
-    script: |
-      chmod +x ./gradlew
+      - name: Make Gradle executable
+        script: |
+          chmod +x ./gradlew
+    
+      - name: Build PinkTune APK
+        script: |
+          ./gradlew assembleDebug
 
-  - name: Build PinkTune APK
-    script: |
-      ./gradlew assembleDebug
-
-artifacts:
-  - app/build/outputs/apk/debug/*.apk
-  - app/build/outputs/apk/debug/output-metadata.json
-  - "**/build/outputs/**/*.apk"
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+      - app/build/outputs/apk/debug/output-metadata.json
+      - "**/build/outputs/**/*.apk"
